@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday baby jii ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* LOCK SCREEN */
+.lock-screen {
+    margin-top: 120px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    width: 200px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: white;
+    color: #ff4d6d;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #ffe6f0;
+}
+
+.error {
+    color: yellow;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* MAIN CONTENT */
+.romantic-title {
+    font-size: 40px;
+    margin-top: 80px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 25px #ff4d6d; }
+}
+
+.typing {
+    font-size: 20px;
+    margin: 20px;
+    min-height: 60px;
+}
+
+/* SLIDESHOW */
+.slideshow-container {
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.slide {
+    display: none;
+}
+
+.slide img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* Floating Hearts */
+.hearts::before {
+    content: "❤️ 💖 💕 💗 💘";
+    position: fixed;
+    width: 100%;
+    animation: float 12s linear infinite;
+    font-size: 25px;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div class="lock-screen" id="lockScreen">
+    <h1>🔐 A Special Surprise Awaits</h1>
+    <p>Enter the secret word to unlock my heart 💖</p>
+    
+    <input type="password" id="passwordInput" placeholder="Enter Password">
+    <br>
+    <button onclick="checkPassword()">Unlock 💌</button>
+    
+    <p id="errorMsg" class="error"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container hidden" id="mainContent">
+
+    <h1 class="romantic-title">Happy Birthday baby jii ❤️</h1>
+    <div id="typedText" class="typing"></div>
+
+    <button onclick="showSurprise()">Open My Heart 💕</button>
+
+    <div id="surprise" class="hidden">
+        <h2>You Are My Forever 💞</h2>
+
+        <div class="slideshow-container" id="gallery">
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 10.09.08 PM (1).jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 10.09.08 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 10.09.16 PM.jpeg">
+            </div>
+
+             <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 10.09.17 PM (1).jpeg">
+            </div>
+
+             <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 10.09.17 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.07.18 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.07.22 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.07.28 PM (1).jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.07.28 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.13.25 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.13.26 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.19.39 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.19.43 PM.jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.19.44 PM (1).jpeg">
+            </div>
+
+            <div class="slide">
+                <img src="WhatsApp Image 2026-02-17 at 11.19.44 PM.jpeg">
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="Navjot Ahuja - Khat (Official Audio) .mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<div class="hearts"></div>
+
+<script>
+
+/* PASSWORD CHECK */
+function checkPassword() {
+    let password = document.getElementById("passwordInput").value;
+    let correctPassword = "suar";  // 🔐 YOUR PASSWORD
+
+    if (password.toLowerCase() === correctPassword) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainContent").classList.remove("hidden");
+        typeWriter();
+        document.getElementById("bgmusic").play();
+    } else {
+        document.getElementById("errorMsg").innerText =
+        "Wrong password 😢 Try again, my love 💕";
+    }
+}
+
+/* TYPING EFFECT */
+let text = "Wishing you the best for your life.Aese hi khush rhna.Kaash m aapko hmesha aese hi preshn krti rhu.Idk yh dekh k aap khush hue bhi ho ya nii but all i wanted was a smile from this.Meko pta h aapko toh tym waste hi lgega aur pdhne k bd bologe dhor hi hu m pr koi nii yh chotu sa kaam toh kr hi skti hu.agr thodi si bhi smile aai ho toh snap toh bnti h meko snap chahiye. I love you babu💖";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+
+/* SURPRISE FUNCTION */
+let slideIndex = 0;
+
+function showSurprise() {
+    document.getElementById("surprise").classList.remove("hidden");
+
+    let music = document.getElementById("bgMusic");
+    music.volume = 0;
+    music.play();
+
+    // Smooth fade-in music
+    let fade = setInterval(() => {
+        if (music.volume < 1) {
+            music.volume += 0.05;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+
+    showSlides();
+}
+
+/* SLIDESHOW */
+function showSlides() {
+    let slides = document.getElementsByClassName("slide");
+
+    for (let j = 0; j < slides.length; j++) {
+        slides[j].style.display = "none";
+    }
+
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1 }
+
+    slides[slideIndex - 1].style.display = "block";
+
+    setTimeout(showSlides, 3000);
+}
+
+</script>
+
+</body>
+</html>
